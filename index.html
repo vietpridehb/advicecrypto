@@ -74,8 +74,8 @@
                     <span data-key="hero-badge">TƯ VẤN KIẾN THỨC CRYPTO</span>
                 </div>
                 <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter text-white">
-                    <span data-key="hero-title">TƯ VẤN KIẾN THỨC</span>
-                    <span class="gold-gradient" data-key="hero-subtitle"> CRYPTO</span>
+                    <span data-key="hero-title" class="block">TƯ VẤN KIẾN THỨC</span>
+                    <span class="gold-gradient block" data-key="hero-subtitle">CRYPTO</span>
                 </h1>
                 <div class="text-xl text-slate-300 max-w-lg">
                     <span data-key="hero-desc">Hỗ trợ 1 năm • Tư vấn 1-1 qua Zoom • Cập nhật thị trường hàng tuần</span><br>
@@ -390,7 +390,7 @@
         const changeEl = document.getElementById(coin + '-change');
         const oldPrice = parseFloat(priceEl.dataset.lastPrice) || newPrice;
         if (Math.abs(oldPrice - newPrice) > 0.5) animateValue(priceEl, oldPrice, newPrice);
-        else priceEl.textContent = newPrice.toLocaleString('en-US');
+        else priceEl.textContent = Math.round(newPrice).toLocaleString('en-US');
         priceEl.classList.remove('price-up', 'price-down');
         if (newPrice > oldPrice) priceEl.classList.add('price-up');
         if (newPrice < oldPrice) priceEl.classList.add('price-down');
@@ -416,9 +416,9 @@
             if (!startTimestamp) startTimestamp = timestamp;
             const progress = Math.min((timestamp - startTimestamp) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = (start + range * eased).toLocaleString('en-US');
+            element.textContent = Math.round(start + range * eased).toLocaleString('en-US');
             if (progress < 1) requestAnimationFrame(step);
-            else element.textContent = end.toLocaleString('en-US');
+            else element.textContent = Math.round(end).toLocaleString('en-US');
         };
         requestAnimationFrame(step);
     }
